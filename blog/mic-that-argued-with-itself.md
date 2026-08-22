@@ -11,7 +11,6 @@ Picture this: a social robot standing in a lobby, listening for its wake word, c
 
 And the worst part? I couldn't reproduce it on demand. It happened more when the robot was busier — more people walking up, more wake words triggering, more conversations overlapping. Classic intermittent bug energy: the kind that makes you doubt your own sanity a little.
 
-<!-- ✍️ swap in the real moment here — was this caught in a demo, in logs from the field, a teammate flagging it? that opening beat sells the whole post -->
 
 Sometimes it wasn't even a crash. The robot would just... not hear you. You'd say the wake word, nothing would happen, and you'd be left wondering if it was ignoring you or if something deeper was broken. Turns out — both, in a way.
 
@@ -32,7 +31,6 @@ The first instinct with a crash like this is to look at the crash site — the s
 
 The real signal was in the pattern, not the stack trace: this only got worse under load. That's usually not a logic bug — your code isn't suddenly *wrong* when there are more users. That's a **race condition**: code that's individually correct but breaks when two copies of it run concurrently and neither one knows the other exists.
 
-<!-- ✍️ this is the section to make specific — what actually pointed you at PortAudio stream lifecycles? logging you added, a hunch from reading the capture code, a repro script that hammered the wake-word trigger? readers love this part -->
 
 Once I started looking at it through that lens, the pattern became obvious: wake-word detection and the conversation loop each owned a PortAudio stream, and *neither one knew the other existed*. There was no coordination — no lock, no shared state, nothing telling one "wait, the other one still has the mic." When a new utterance started fast enough, both streams ended up holding the device simultaneously. Sometimes that just corrupted the audio buffer silently. Sometimes it corrupted memory badly enough to take the whole process down with it.
 

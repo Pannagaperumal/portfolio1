@@ -121,14 +121,19 @@ export const projects = [
 
 export const writing = [
   {
-    title: 'Rust vs. Other Languages: Why Rust Stands Out in Modern Development',
-    date: '2025-02-18',
-    href: 'https://dev.to/pannagaperumal/rust-vs-other-languages-why-rust-stands-out-in-modern-development-4mh8',
+    title: 'The Mic That Argued With Itself',
+    date: '2026-08-22',
+    href: 'https://dev.to/pannagaperumal/the-mic-that-argued-with-itself-3ogi',
   },
   {
-    title: 'What is the Dark Web? A Hidden World Revealed',
-    date: '2023-04-21',
-    href: 'https://dev.to/pannagaperumal/the-dark-web-a-hidden-world-revealed-1o8j',
+    title: 'When the Kiosk Remembered Wrong',
+    date: '2026-08-22',
+    href: 'https://dev.to/pannagaperumal/when-the-kiosk-remembered-wrong-21p9',
+  },
+  {
+    title: 'Demystifying Block Chain and Web 3.0',
+    date: '2024-02-12',
+    href: 'https://dev.to/pannagaperumal/demystifying-block-chain-and-web-30-2m65',
   },
 ]
 
