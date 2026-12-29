@@ -4,7 +4,7 @@ export const achievementDefs = [
   { id: 'init', title: 'System Initialized', desc: 'Made it past boot.' },
   { id: 'terminal', title: 'Hands on the Keyboard', desc: 'Opened the terminal.' },
   { id: 'root', title: 'Root Access... Almost', desc: 'Ran a command.' },
-  { id: 'architect', title: 'Systems Architect', desc: 'Inspected both project architectures.' },
+  { id: 'architect', title: 'Systems Architect', desc: 'Inspected every project architecture.' },
   { id: 'scan', title: 'Full System Scan', desc: 'Scrolled through the entire site.' },
   { id: 'operator', title: 'Reached Out', desc: 'Copy the email or click a contact link.' },
   { id: 'debug', title: 'Debug Mode', desc: 'Enter the Konami code: ↑ ↑ ↓ ↓ ← → ← → b a.' },

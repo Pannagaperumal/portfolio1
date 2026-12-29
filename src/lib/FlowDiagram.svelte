@@ -4,6 +4,26 @@
   // Small hand-tuned architecture diagrams. Each node is {id,x,y,w,h,label,accent?}
   // and each edge connects node ids via explicit anchor sides, optionally dashed/curved.
   const diagrams = {
+    setu: {
+      viewBox: '0 0 720 220',
+      nodes: [
+        { id: 'app', x: 10, y: 60, w: 90, h: 36, label: 'Your App' },
+        { id: 'gw', x: 180, y: 60, w: 110, h: 36, label: 'Setu', accent: true },
+        { id: 'a', x: 400, y: 14, w: 120, h: 34, label: 'Provider A' },
+        { id: 'b', x: 400, y: 76, w: 120, h: 34, label: 'Provider B' },
+        { id: 'redis', x: 180, y: 160, w: 110, h: 34, label: 'Redis Budgets' },
+        { id: 'nats', x: 400, y: 160, w: 120, h: 34, label: 'NATS JetStream' },
+        { id: 'pg', x: 590, y: 160, w: 120, h: 34, label: 'Postgres Ledger' },
+      ],
+      edges: [
+        { from: 'app', to: 'gw' },
+        { from: 'gw', to: 'a' },
+        { from: 'gw', to: 'b', dashed: true },
+        { from: 'gw', to: 'redis' },
+        { from: 'gw', to: 'nats' },
+        { from: 'nats', to: 'pg' },
+      ],
+    },
     suraksha: {
       viewBox: '0 0 700 240',
       nodes: [
@@ -13,7 +33,7 @@
         { id: 'allow', x: 424, y: 20, w: 90, h: 32, label: 'Allow' },
         { id: 'block', x: 424, y: 92, w: 90, h: 32, label: 'Block' },
         { id: 'human', x: 424, y: 164, w: 110, h: 32, label: 'Human Approval' },
-        { id: 'slack', x: 580, y: 164, w: 100, h: 32, label: 'Slack' },
+        { id: 'slack', x: 580, y: 164, w: 100, h: 32, label: 'Slack / Email' },
         { id: 'audit', x: 256, y: 188, w: 120, h: 32, label: 'Audit Log' },
       ],
       edges: [
@@ -49,41 +69,35 @@
       ],
     },
     trakio: {
-      viewBox: '0 0 700 220',
+      viewBox: '0 0 640 130',
       nodes: [
-        { id: 'nav', x: 10, y: 20, w: 110, h: 34, label: 'Nav Source' },
-        { id: 'comm', x: 150, y: 20, w: 110, h: 34, label: 'Comm Layer' },
-        { id: 'esp32', x: 290, y: 90, w: 100, h: 40, label: 'ESP32', accent: true },
-        { id: 'display', x: 430, y: 20, w: 130, h: 34, label: 'Display Renderer' },
-        { id: 'ui', x: 600, y: 20, w: 90, h: 34, label: 'Rider UI' },
-        { id: 'power', x: 150, y: 154, w: 110, h: 34, label: 'Power Mgmt' },
+        { id: 'app', x: 10, y: 46, w: 130, h: 38, label: 'Android App' },
+        { id: 'ble', x: 180, y: 46, w: 120, h: 38, label: 'Bluetooth LE' },
+        { id: 'esp32', x: 340, y: 46, w: 110, h: 38, label: 'ESP32-C6', accent: true },
+        { id: 'display', x: 490, y: 46, w: 130, h: 38, label: 'Round Display' },
       ],
       edges: [
-        { from: 'nav', to: 'comm' },
-        { from: 'comm', to: 'esp32' },
+        { from: 'app', to: 'ble' },
+        { from: 'ble', to: 'esp32' },
         { from: 'esp32', to: 'display' },
-        { from: 'display', to: 'ui' },
-        { from: 'power', to: 'esp32', dashed: true },
       ],
     },
     daksha: {
-      viewBox: '0 0 700 200',
+      viewBox: '0 0 720 200',
       nodes: [
-        { id: 'upload', x: 10, y: 84, w: 110, h: 34, label: 'Document Upload' },
-        { id: 'parse', x: 158, y: 84, w: 106, h: 34, label: 'Parsing / OCR' },
-        { id: 'clause', x: 304, y: 22, w: 130, h: 32, label: 'Clause Extraction' },
-        { id: 'summary', x: 304, y: 128, w: 130, h: 32, label: 'Summarization' },
-        { id: 'chat', x: 474, y: 84, w: 120, h: 34, label: 'Chat Interface', accent: true },
-        { id: 'user', x: 634, y: 84, w: 60, h: 34, label: 'User' },
+        { id: 'docs', x: 10, y: 30, w: 130, h: 34, label: 'PDF, Image, Link' },
+        { id: 'read', x: 180, y: 30, w: 130, h: 34, label: 'Read and Split' },
+        { id: 'index', x: 350, y: 30, w: 130, h: 34, label: 'Chroma Index' },
+        { id: 'user', x: 180, y: 130, w: 130, h: 34, label: 'Your Question' },
+        { id: 'chat', x: 350, y: 130, w: 130, h: 34, label: 'Chat', accent: true },
+        { id: 'llm', x: 540, y: 130, w: 150, h: 34, label: 'Local Model' },
       ],
       edges: [
-        { from: 'upload', to: 'parse' },
-        { from: 'parse', to: 'clause' },
-        { from: 'parse', to: 'summary' },
-        { from: 'clause', to: 'chat' },
-        { from: 'summary', to: 'chat' },
-        { from: 'chat', to: 'user', curve: true },
-        { from: 'user', to: 'chat', dashed: true, curve: true, reverse: true },
+        { from: 'docs', to: 'read' },
+        { from: 'read', to: 'index' },
+        { from: 'index', to: 'chat' },
+        { from: 'user', to: 'chat' },
+        { from: 'chat', to: 'llm' },
       ],
     },
   }

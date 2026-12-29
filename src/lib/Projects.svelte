@@ -36,7 +36,7 @@
           onclick={() => toggle(p.slug)}
           onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(p.slug) } }}
         >
-          <a class="source-link mono" href={p.href} target="_blank" rel="noreferrer" onclick={(e) => e.stopPropagation()}>source ↗</a>
+          <a class="source-link mono" href={p.href} target="_blank" rel="noreferrer" onclick={(e) => e.stopPropagation()}>{p.linkLabel ?? 'source'} ↗</a>
           <div class="top">
             <div>
               <p class="tagline mono">{p.tagline}</p>
@@ -59,6 +59,21 @@
           {#if expanded.has(p.slug)}
             <div class="detail">
               <p>{p.detail}</p>
+              {#if p.fails}
+                <p><strong class="mono">when it breaks</strong> {p.fails}</p>
+              {/if}
+              {#if p.video}
+                <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_media_has_caption -->
+                <video
+                  controls
+                  preload="none"
+                  poster={p.video.replace('.mp4', '.jpg')}
+                  src={p.video}
+                  aria-label="{p.name} in 30 seconds. All of its information is shown as text."
+                  onclick={(e) => e.stopPropagation()}
+                  onkeydown={(e) => e.stopPropagation()}
+                ></video>
+              {/if}
               <div class="diagram-wrap">
                 <FlowDiagram slug={p.slug} />
               </div>
@@ -67,6 +82,9 @@
                   <span class="tag mono">{s}</span>
                 {/each}
               </div>
+              {#if p.proof}
+                <a class="proof mono" href={p.proof} target="_blank" rel="noreferrer" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()}>how the numbers were measured ↗</a>
+              {/if}
             </div>
           {/if}
         </div>
@@ -186,6 +204,29 @@
     font-size: 16px;
     line-height: 1.7;
     margin-bottom: 22px;
+  }
+
+  .detail strong {
+    display: block;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .detail video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+  }
+
+  .proof {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 12.5px;
+    color: var(--accent);
   }
 
   .diagram-wrap {
