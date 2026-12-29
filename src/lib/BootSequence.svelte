@@ -10,8 +10,9 @@
     { text: '[ 0.203s ] starting presence-detection.service .. OK', pause: 70 },
     { text: '[ 0.241s ] starting s2s-pipeline.service ........ OK', pause: 70 },
     { text: '[ 0.279s ] starting event-bus.nats .............. OK', pause: 70 },
+    { text: '[ 0.298s ] starting llm-gateway.service ......... OK', pause: 70 },
     { text: '[ 0.318s ] starting agent-trust-layer.service ... OK', pause: 70 },
-    { text: '[ 0.372s ] running self-check ................... 99.9% uptime', pause: 200 },
+    { text: '[ 0.372s ] running self-check ................... expecting failure', pause: 200 },
     { text: '', pause: 80 },
     { text: 'system online.', pause: 0, accent: true },
   ]
