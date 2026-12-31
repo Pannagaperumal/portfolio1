@@ -7,11 +7,10 @@
   }
 </script>
 
-<section id="elsewhere" class="section">
+<section id="writing" class="section">
   <div class="container">
     <div class="section-head reveal" use:reveal>
-      <p class="eyebrow">elsewhere</p>
-      <h2 class="section-title">Outside the day job.</h2>
+      <h2 class="section-title">Writing &amp; talks</h2>
     </div>
 
     <div class="grid">
@@ -63,7 +62,7 @@
   }
 
   .col-head {
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--accent);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -106,7 +105,7 @@
   }
 
   .date, .venue {
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--text-faint);
   }
 

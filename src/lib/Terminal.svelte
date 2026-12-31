@@ -1,6 +1,5 @@
 <script>
   import { sections, social } from './data.js'
-  import { unlock } from './achievements.svelte.js'
   import TerminalGame from './TerminalGame.svelte'
 
   let open = $state(false)
@@ -29,7 +28,6 @@
     open = !open
     dismissHint()
     if (open) {
-      unlock('terminal')
       if (history.length === 0) print(banner)
       requestAnimationFrame(() => inputEl?.focus())
     }
@@ -44,17 +42,16 @@
     }
   }
 
-  const sectionNames = sections.map((s) => s.label)
+  const sectionNames = sections.map((s) => (s.id === 'hero' ? 'about' : s.id))
 
   function goTo(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id)?.scrollIntoView()
   }
 
   function run(raw) {
     const trimmed = raw.trim()
     print(`pannaga@systems:~$ ${raw}`)
     if (!trimmed) return
-    unlock('root')
 
     const [cmd, ...rest] = trimmed.split(/\s+/)
     const arg = rest.join(' ')
@@ -75,8 +72,8 @@
           '  clear          clear this terminal',
           '  exit           close terminal',
           '',
-          'sections: about, philosophy, experience,',
-          '          skills, projects, elsewhere, contact',
+          'sections: about, experience, projects,',
+          '          skills, writing, contact',
         ].join('\n'))
         break
 
@@ -94,11 +91,10 @@
         break
 
       case 'about':
-      case 'philosophy':
       case 'experience':
       case 'projects':
       case 'skills':
-      case 'elsewhere':
+      case 'writing':
       case 'contact':
         goTo(cmd === 'about' ? 'hero' : cmd)
         print(`scrolling to #${cmd}...`)
@@ -281,7 +277,7 @@
     align-items: center;
     gap: 8px;
     padding: 10px 16px;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--text);
     border-color: var(--accent-dim);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -307,7 +303,7 @@
     background: none;
     border: none;
     color: var(--text-faint);
-    font-size: 11px;
+    font-size: 13px;
     padding: 2px;
     margin-left: 2px;
   }
@@ -322,7 +318,7 @@
     justify-content: space-between;
     padding: 12px 16px;
     border-bottom: 1px solid var(--border-soft);
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-dim);
   }
 
@@ -341,7 +337,7 @@
     flex: 1;
     overflow-y: auto;
     padding: 14px 16px;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.7;
   }
 
@@ -361,17 +357,16 @@
 
   .prompt {
     color: var(--accent);
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   .term-input input {
     flex: 1;
     background: none;
     border: none;
-    outline: none;
     color: var(--text);
     font-family: var(--mono);
-    font-size: 12.5px;
+    font-size: 13px;
     min-width: 0;
   }
 

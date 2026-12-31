@@ -2,7 +2,7 @@
   import { experience } from './data.js'
   import { reveal } from './reveal.js'
 
-  let expanded = $state(new Set([0]))
+  let expanded = $state(new Set([0, 1]))
 
   function toggle(i) {
     const next = new Set(expanded)
@@ -14,8 +14,7 @@
 <section id="experience" class="section">
   <div class="container">
     <div class="section-head reveal" use:reveal>
-      <p class="eyebrow">experience</p>
-      <h2 class="section-title">The pipeline so far.</h2>
+      <h2 class="section-title">Experience</h2>
     </div>
 
     <div class="timeline">
@@ -131,7 +130,7 @@
   }
 
   .status {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--accent);
   }
 

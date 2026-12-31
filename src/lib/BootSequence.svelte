@@ -47,7 +47,8 @@
     }
   }
 
-  play()
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) handleKey()
+  else play()
 
   $effect(() => {
     window.addEventListener('keydown', handleKey)
@@ -144,7 +145,7 @@
     border: 1px solid #1c2430;
     color: #8b95a5;
     font-family: var(--mono);
-    font-size: 12px;
+    font-size: 13px;
     padding: 6px 12px;
     border-radius: 100px;
   }

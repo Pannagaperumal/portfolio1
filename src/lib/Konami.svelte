@@ -1,6 +1,4 @@
 <script>
-  import { unlock } from './achievements.svelte.js'
-
   const sequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']
   let progress = 0
   let unlocked = $state(false)
@@ -11,7 +9,6 @@
       progress++
       if (progress === sequence.length) {
         unlocked = true
-        unlock('debug')
         progress = 0
       }
     } else {

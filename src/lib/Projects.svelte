@@ -1,27 +1,21 @@
 <script>
-  import { projects } from './data.js'
+  import { projects, alsoBuilt } from './data.js'
   import { reveal } from './reveal.js'
-  import { unlock } from './achievements.svelte.js'
   import FlowDiagram from './FlowDiagram.svelte'
 
   let expanded = $state(new Set())
-  let inspected = new Set()
 
   function toggle(slug) {
     const next = new Set(expanded)
     next.has(slug) ? next.delete(slug) : next.add(slug)
     expanded = next
-
-    inspected.add(slug)
-    if (inspected.size >= projects.length) unlock('architect')
   }
 </script>
 
 <section id="projects" class="section">
   <div class="container">
     <div class="section-head reveal" use:reveal>
-      <p class="eyebrow">projects</p>
-      <h2 class="section-title">Systems I built because I wanted to understand them fully.</h2>
+      <h2 class="section-title">Projects</h2>
     </div>
 
     <div class="stack">
@@ -36,7 +30,7 @@
           onclick={() => toggle(p.slug)}
           onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(p.slug) } }}
         >
-          <a class="source-link mono" href={p.href} target="_blank" rel="noreferrer" onclick={(e) => e.stopPropagation()}>{p.linkLabel ?? 'source'} ↗</a>
+          <a class="source-link mono" href={p.href} target="_blank" rel="noreferrer" aria-label="{p.name} source" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()}>source ↗</a>
           <div class="top">
             <div>
               <p class="tagline mono">{p.tagline}</p>
@@ -59,21 +53,17 @@
           {#if expanded.has(p.slug)}
             <div class="detail">
               <p>{p.detail}</p>
-              {#if p.fails}
-                <p><strong class="mono">when it breaks</strong> {p.fails}</p>
-              {/if}
-              {#if p.video}
-                <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_media_has_caption -->
-                <video
-                  controls
-                  preload="none"
-                  poster={p.video.replace('.mp4', '.jpg')}
-                  src={p.video}
-                  aria-label="{p.name} in 30 seconds. All of its information is shown as text."
-                  onclick={(e) => e.stopPropagation()}
-                  onkeydown={(e) => e.stopPropagation()}
-                ></video>
-              {/if}
+              <p><strong class="mono">when it breaks</strong> {p.fails}</p>
+              <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions, a11y_media_has_caption -->
+              <video
+                controls
+                preload="none"
+                poster={p.video.replace('.mp4', '.jpg')}
+                src={p.video}
+                aria-label="{p.name} in 30 seconds. All of its information is shown as text."
+                onclick={(e) => e.stopPropagation()}
+                onkeydown={(e) => e.stopPropagation()}
+              ></video>
               <div class="diagram-wrap">
                 <FlowDiagram slug={p.slug} />
               </div>
@@ -82,14 +72,23 @@
                   <span class="tag mono">{s}</span>
                 {/each}
               </div>
-              {#if p.proof}
-                <a class="proof mono" href={p.proof} target="_blank" rel="noreferrer" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()}>how the numbers were measured ↗</a>
-              {/if}
+              <a class="proof mono" href={p.proof} target="_blank" rel="noreferrer" onclick={(e) => e.stopPropagation()} onkeydown={(e) => e.stopPropagation()}>how the numbers were measured ↗</a>
             </div>
           {/if}
         </div>
       {/each}
     </div>
+
+    <h3 class="also-head">Also built</h3>
+    <ul class="also">
+      {#each alsoBuilt as p}
+        <li>
+          <span class="name">{p.name}</span>
+          <span class="desc">{p.pitch}</span>
+          <a class="mono" href={p.href} target="_blank" rel="noreferrer" aria-label="{p.name} {p.linkLabel ?? 'source'}">{p.linkLabel ?? 'source'} ↗</a>
+        </li>
+      {/each}
+    </ul>
   </div>
 </section>
 
@@ -111,16 +110,11 @@
     border-color: var(--accent-dim);
   }
 
-  .card:focus-visible {
-    outline: 2px solid var(--accent-dim);
-    outline-offset: 2px;
-  }
-
   .source-link {
     position: absolute;
     top: 20px;
     right: 22px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-faint);
     text-decoration: none;
     transition: color 0.15s ease;
@@ -139,7 +133,8 @@
   }
 
   .tagline {
-    font-size: 12px;
+    padding-right: 72px; /* room for the source link */
+    font-size: 13px;
     color: var(--accent);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -170,7 +165,7 @@
     align-items: center;
     gap: 6px;
     color: var(--text-faint);
-    font-size: 12.5px;
+    font-size: 13px;
     transition: color 0.15s ease;
   }
 
@@ -209,7 +204,7 @@
   .detail strong {
     display: block;
     color: var(--accent);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
   }
 
@@ -225,7 +220,7 @@
   .proof {
     display: inline-block;
     margin-top: 18px;
-    font-size: 12.5px;
+    font-size: 13px;
     color: var(--accent);
   }
 
@@ -238,13 +233,54 @@
     overflow-x: auto;
   }
 
+  /* Keeps the 11px labels at 13px or more. Small screens scroll the diagram. */
   .diagram-wrap :global(.diagram) {
-    min-width: 480px;
+    min-width: 900px;
   }
 
   .stackTags {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+  }
+
+  .also-head {
+    font-size: 19px;
+    margin: 32px 0 8px;
+  }
+
+  .also {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .also li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .also .name {
+    font-weight: 600;
+    width: 64px;
+  }
+
+  .also .desc {
+    flex: 1 1 260px;
+    color: var(--text-dim);
+  }
+
+  .also a {
+    font-size: 13px;
+    color: var(--text-faint);
+    text-decoration: none;
+  }
+
+  .also a:hover {
+    color: var(--accent);
   }
 </style>
