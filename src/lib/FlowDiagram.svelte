@@ -68,38 +68,6 @@
         { from: 'host', to: 'vm', dashed: true, curve: true, reverse: true },
       ],
     },
-    trakio: {
-      viewBox: '0 0 640 130',
-      nodes: [
-        { id: 'app', x: 10, y: 46, w: 130, h: 38, label: 'Android App' },
-        { id: 'ble', x: 180, y: 46, w: 120, h: 38, label: 'Bluetooth LE' },
-        { id: 'esp32', x: 340, y: 46, w: 110, h: 38, label: 'ESP32-C6', accent: true },
-        { id: 'display', x: 490, y: 46, w: 130, h: 38, label: 'Round Display' },
-      ],
-      edges: [
-        { from: 'app', to: 'ble' },
-        { from: 'ble', to: 'esp32' },
-        { from: 'esp32', to: 'display' },
-      ],
-    },
-    daksha: {
-      viewBox: '0 0 720 200',
-      nodes: [
-        { id: 'docs', x: 10, y: 30, w: 130, h: 34, label: 'PDF, Image, Link' },
-        { id: 'read', x: 180, y: 30, w: 130, h: 34, label: 'Read and Split' },
-        { id: 'index', x: 350, y: 30, w: 130, h: 34, label: 'Chroma Index' },
-        { id: 'user', x: 180, y: 130, w: 130, h: 34, label: 'Your Question' },
-        { id: 'chat', x: 350, y: 130, w: 130, h: 34, label: 'Chat', accent: true },
-        { id: 'llm', x: 540, y: 130, w: 150, h: 34, label: 'Local Model' },
-      ],
-      edges: [
-        { from: 'docs', to: 'read' },
-        { from: 'read', to: 'index' },
-        { from: 'index', to: 'chat' },
-        { from: 'user', to: 'chat' },
-        { from: 'chat', to: 'llm' },
-      ],
-    },
   }
 
   const diagram = $derived(diagrams[slug])

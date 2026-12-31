@@ -1,18 +1,13 @@
 export const sections = [
   { id: 'hero', label: 'about' },
-  { id: 'philosophy', label: 'philosophy' },
   { id: 'experience', label: 'experience' },
-  { id: 'skills', label: 'skills' },
   { id: 'projects', label: 'projects' },
-  { id: 'elsewhere', label: 'elsewhere' },
+  { id: 'skills', label: 'skills' },
+  { id: 'writing', label: 'writing & talks' },
   { id: 'contact', label: 'contact' },
 ]
 
-export const primaryNav = sections.filter((s) =>
-  ['hero', 'experience', 'projects', 'contact'].includes(s.id)
-)
-
-export const careerStart = new Date('2024-02-01T00:00:00')
+export const primaryNav = sections.filter((s) => s.id !== 'hero')
 
 export const services = [
   { name: 'presence-detection.service', detail: 'Multi-sensor fusion — DoA audio, mmWave radar, camera. Triggers engagement with no wake word.' },
@@ -21,29 +16,6 @@ export const services = [
   { name: 'event-bus.nats', detail: 'Decouples presence, speech, UI, and scheduling into async, retry-safe services.' },
   { name: 'llm-gateway.service', detail: 'Setu — provider failover, budgets that hold, and usage billed once.' },
   { name: 'agent-trust-layer.service', detail: 'Suraksha — policy-gated allow/block/human-approval for autonomous agent actions.' },
-]
-
-export const principles = [
-  {
-    title: 'Design for failure, not for demos',
-    body: "Every system I ship assumes something downstream will break — a sensor drops out, an API rate-limits, a deploy goes sideways. Blue-green deployments, idempotent syncs, retry-safe event buses: reliability isn't bolted on at the end, it's the architecture.",
-    tags: ['#zero-downtime', '#idempotency', '#event-driven'],
-  },
-  {
-    title: 'Depth over dependencies',
-    body: "I don't just wire up frameworks — I've built a compiler and a bytecode VM from scratch to understand what's happening underneath. That's the difference between using a tool and knowing exactly how it behaves when it breaks at 2am.",
-    tags: ['#compilers', '#bytecode-vm', '#first-principles'],
-  },
-  {
-    title: 'AI that acts needs a leash',
-    body: 'Autonomous agents that can touch databases, send emails, or move money need more than a good prompt. I build the policy layer that decides what an agent is allowed to do — and who has to say yes first.',
-    tags: ['#agent-safety', '#opa', '#human-in-the-loop'],
-  },
-  {
-    title: 'Real-time is a promise to a human',
-    body: "When a robot listens, thinks, and speaks back in one loop, every millisecond is a latency budget a person is standing in front of. I design for that moment — not just for the system passing tests.",
-    tags: ['#speech-to-speech', '#sensor-fusion', '#low-latency'],
-  },
 ]
 
 export const experience = [
@@ -117,27 +89,17 @@ export const projects = [
     proof: 'https://github.com/pannagaperumal/moxy#speed',
     video: '/videos/moxy.mp4',
   },
+]
+
+export const alsoBuilt = [
   {
-    slug: 'daksha',
     name: 'Daksha',
-    tagline: 'Private Document Assistant',
     pitch: 'Ask questions across PDFs, images and web pages, and get answers with their sources, on your own computer.',
-    detail: 'Runs its AI models locally with llama.cpp on a 4 GB GPU, so by default no document goes to a cloud AI service. Images are read by a vision model once, at upload, and then searched like any other document. It can optionally send its chat through Setu, which can ask Suraksha who may use which model.',
-    fails: 'A health panel shows which service is down. If the optional gateway fails, Daksha says so and never sends your question to another model.',
-    metrics: ['works offline', 'answers with sources', 'runs on a 4 GB GPU'],
-    stack: ['TypeScript', 'Next.js', 'Django', 'LangChain', 'Chroma', 'llama.cpp'],
     href: 'https://github.com/pannagaperumal/Daksha-dev',
-    proof: 'https://github.com/pannagaperumal/Daksha-dev/blob/master/PERFORMANCE.md',
-    video: '/videos/daksha.mp4',
   },
   {
-    slug: 'trakio',
     name: 'Trakio',
-    tagline: 'Motorcycle Navigation Display',
     pitch: "Turn-by-turn navigation on the handlebar, built because phones weren't made for the road.",
-    detail: 'The Android app plans the route and streams each turn over Bluetooth Low Energy to a round ESP32-C6 display. The phone stays in a pocket, and the rider reads the next turn at a glance. New firmware is signed and installed over Bluetooth from the app.',
-    metrics: ['ESP32-C6 round display', 'firmware updates over Bluetooth', 'built because I ride'],
-    stack: ['C++', 'ESP32', 'LVGL', 'Kotlin', 'Tauri'],
     href: 'https://github.com/pannagaperumal/trakio-releases',
     linkLabel: 'downloads',
   },
@@ -154,11 +116,6 @@ export const writing = [
     date: '2026-08-22',
     href: 'https://dev.to/pannagaperumal/when-the-kiosk-remembered-wrong-21p9',
   },
-  {
-    title: 'Demystifying Block Chain and Web 3.0',
-    date: '2024-02-12',
-    href: 'https://dev.to/pannagaperumal/demystifying-block-chain-and-web-30-2m65',
-  },
 ]
 
 export const talks = [
@@ -167,19 +124,14 @@ export const talks = [
     venue: 'Manthan 2k24',
     detail: 'Presented a technical talk on my research paper on a spider-legged robot for fault diagnosis in large industrial machines.',
   },
-  {
-    title: 'Google Cloud Practitioner Program',
-    venue: 'College Google Cloud Campaign',
-    detail: "Served as the college's Google Cloud practitioner — ran talks and organized the Google Cloud campaign on campus.",
-  },
 ]
 
 export const skills = [
   { group: 'Languages', items: ['Go', 'Python', 'SQL', 'JavaScript'] },
-  { group: 'Backend', items: ['gRPC', 'REST', 'FastAPI', 'MCP'] },
+  { group: 'Backend', items: ['gRPC', 'REST', 'GraphQL', 'FastAPI', 'MCP'] },
   { group: 'Frontend', items: ['Svelte', 'React', 'Tauri'] },
-  { group: 'Distributed Systems', items: ['NATS', 'Redis (Pub/Sub)', 'Redis (Streams)'] },
-  { group: 'Databases', items: ['PostgreSQL', 'MongoDB', 'GraphQL'] },
+  { group: 'Distributed Systems', items: ['NATS', 'Redis (Pub/Sub, Streams)'] },
+  { group: 'Databases', items: ['PostgreSQL', 'MongoDB'] },
   { group: 'DevOps', items: ['Docker', 'GitHub Actions', 'Bazel'] },
 ]
 

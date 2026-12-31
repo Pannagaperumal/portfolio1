@@ -9,12 +9,10 @@
   --border-soft: #161c26;
   --text: #e6edf3;
   --text-dim: #8b95a5;
-  --text-faint: #4d5666;
+  --text-faint: #7f8999;
   --accent: #4ade80;
   --accent-soft: rgba(74, 222, 128, 0.12);
   --accent-dim: #2a6b47;
-  --amber: #f0b429;
-  --amber-soft: rgba(240, 180, 41, 0.12);
   --danger: #f87171;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -28,6 +26,12 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 56px; /* the sticky bar */
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -130,39 +134,17 @@ code, .mono {
 }
 
 .section {
-  padding: 120px 0;
+  padding: 60px 0;
   position: relative;
 }
 
 @media (max-width: 720px) {
   .section {
-    padding: 80px 0;
+    padding: 40px 0;
   }
   .container {
     padding: 0 20px;
   }
-}
-
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 13px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.eyebrow::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px 1px var(--accent);
-  animation: pulse-dot 2s ease-in-out infinite;
 }
 
 @keyframes pulse-dot {
@@ -222,7 +204,7 @@ code, .mono {
 
 .tag {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-dim);
   background: var(--panel-2);
   border: 1px solid var(--border);
@@ -242,7 +224,7 @@ code, .mono {
 }
 
 .section-head {
-  margin-bottom: 56px;
+  margin-bottom: 28px;
   max-width: 640px;
 }
 

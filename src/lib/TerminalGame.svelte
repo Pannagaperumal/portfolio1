@@ -1,6 +1,4 @@
 <script>
-  import { unlock } from './achievements.svelte.js'
-
   let { game, onExit } = $props()
 
   let canvas = $state(null)
@@ -75,7 +73,6 @@
       if (head.x === food.x && head.y === food.y) {
         score += 10
         food = spawnFood()
-        if (score >= 100) unlock('snake')
       } else {
         snake.pop()
       }
@@ -186,7 +183,6 @@
       if (cleared) {
         score += [0, 10, 30, 50, 80][cleared]
         speed = Math.max(140, speed - cleared * 12)
-        if (score >= 100) unlock('blocks')
       }
       piece = spawn()
     }
@@ -272,7 +268,7 @@
     ctx.textAlign = 'center'
     ctx.fillText('game over', canvas.width / 2, canvas.height / 2 - 6)
     ctx.fillStyle = COLORS.text
-    ctx.font = '11px monospace'
+    ctx.font = '13px monospace'
     ctx.fillText('press any key to retry', canvas.width / 2, canvas.height / 2 + 14)
   }
 
@@ -316,7 +312,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--text-dim);
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -331,7 +327,7 @@
     background: none;
     border: 1px solid var(--border);
     color: var(--text-faint);
-    font-size: 10.5px;
+    font-size: 13px;
     padding: 3px 8px;
     border-radius: 100px;
     text-transform: none;
@@ -349,7 +345,7 @@
   }
 
   .hint {
-    font-size: 11px;
+    font-size: 13px;
     color: var(--text-faint);
   }
 </style>

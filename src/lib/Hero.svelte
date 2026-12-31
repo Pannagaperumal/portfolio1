@@ -2,70 +2,91 @@
   import { social } from './data.js'
 
   function go(id) {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    document.getElementById(id)?.scrollIntoView()
   }
 </script>
 
 <section id="hero" class="section hero">
-  <div class="container grid">
+  <div class="container">
     <div class="copy">
-      <p class="eyebrow">backend engineer — event-driven distributed systems</p>
-      <h1>I build systems that expect to fail — and keep running anyway.</h1>
+      <h1>Pannaga PS</h1>
+      <p class="role">Backend engineer — real-time, event-driven systems</p>
+      <p class="motto">I build systems that expect to fail — and keep running anyway.</p>
       <p class="lede">
-        At <strong>Machani Robotics</strong>, I built the NATS/Redis event backbone
-        behind a robot's real-time speech pipeline and multi-sensor presence
-        detection. Deep enough that I've also built a bytecode VM from scratch,
-        just to see how language runtimes really work.
+        I work mainly in Go and Python. At Machani Robotics, I own the
+        speech-to-speech pipeline and built the NATS/Redis backbone connecting a
+        social robot's voice, sensors and UI. I also wrote Moxy, an embeddable
+        scripting language for Go with its own bytecode VM.
       </p>
       <div class="cta">
         <button class="btn primary" onclick={() => go('projects')}>View the systems →</button>
         <a class="btn" href={social.resume} download>Download résumé</a>
       </div>
-      <p class="hint mono">psst — there's a terminal in the corner. try typing <span class="accent">help</span>.</p>
+      <div class="links mono">
+        <a href={social.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a href={social.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="mailto:{social.email}">Email</a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-top: 96px;
-    padding-bottom: 80px;
+    padding-top: 72px;
     overflow: hidden;
   }
 
-  .grid {
+  .copy {
     max-width: 720px;
   }
 
   h1 {
-    font-size: clamp(32px, 5vw, 52px);
-    margin-bottom: 24px;
+    font-size: clamp(40px, 6vw, 64px);
+    margin-bottom: 12px;
+  }
+
+  .role {
+    font-size: clamp(19px, 2.4vw, 24px);
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 20px;
+  }
+
+  .motto {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
   }
 
   .lede {
     font-size: 18px;
     line-height: 1.65;
-    max-width: 580px;
-    margin-bottom: 36px;
-  }
-
-  .lede strong {
-    color: var(--text);
+    max-width: 620px;
+    margin-bottom: 32px;
   }
 
   .cta {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
   }
 
-  .hint {
-    font-size: 12.5px;
-    color: var(--text-faint);
+  .links {
+    display: flex;
+    gap: 12px 24px;
+    flex-wrap: wrap;
+    font-size: 14px;
   }
 
-  .hint .accent {
+  .links a {
+    color: var(--text-dim);
+    text-underline-offset: 4px;
+  }
+
+  .links a:hover {
     color: var(--accent);
   }
 </style>

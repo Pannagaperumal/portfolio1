@@ -1,6 +1,4 @@
 <script>
-  import { unlock } from './achievements.svelte.js'
-
   let pct = $state(0)
   let ticking = false
 
@@ -9,7 +7,6 @@
     const scrolled = h.scrollTop
     const max = h.scrollHeight - h.clientHeight
     pct = max > 0 ? Math.min(100, Math.round((scrolled / max) * 100)) : 0
-    if (pct >= 96) unlock('scan')
     ticking = false
   }
 

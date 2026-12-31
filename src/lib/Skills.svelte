@@ -6,8 +6,7 @@
 <section id="skills" class="section">
   <div class="container">
     <div class="section-head reveal" use:reveal>
-      <p class="eyebrow">skills</p>
-      <h2 class="section-title">Everything currently running.</h2>
+      <h2 class="section-title">Skills</h2>
     </div>
 
     <div class="panel console reveal" use:reveal>
@@ -52,7 +51,7 @@
   }
 
   .group-label {
-    font-size: 11.5px;
+    font-size: 13px;
     color: var(--text-faint);
     text-transform: uppercase;
     letter-spacing: 0.05em;
